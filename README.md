@@ -259,8 +259,11 @@ MIT，见 [LICENSE](LICENSE)。
 
 **④ 只想要解说、不用任何 fork 新功能** —— 不需要多说任何话，按 [上游用法段](#用法) 触发即可，行为与 `worldwonderer/video-recap-skills v0.3.3` 一致。
 
+
 ### 安装
 
-> **本 fork 本身不修改插件名 / marketplace 名**：你仍然按上游文档的 `/plugin marketplace add worldwonderer/video-recap-skills` 安装本仓库；或克隆本仓库后 `codex plugin marketplace add ./video-recap-skills` / `openclaw plugins install ./video-recap-skills`。
->
-> 想恢复上游默认行为：把 `SPEECH_DUCKING_VOLUME=0.2`、`ZONE_DUCKING_VOLUME=0.12`、`SUBTITLE_MASK_OPACITY=1.0`、`SUBTITLE_ORIGINAL_IN_GAPS=true` 设为环境变量即可。
+直接对 Claude Code 说：
+
+```text
+安装这个插件：https://github.com/ops120/video-recap-skills-plus
+```

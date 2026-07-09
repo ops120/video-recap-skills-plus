@@ -1636,7 +1636,7 @@ def _build_timed_narration(tts_segments, output_wav, video_duration, work_dir):
     placed_count = 0  # 真正写入音频的段数；防止"成功"生成全静音旁白
     prev_authored_end = None  # 上一段作者标注的结束时间，用于判断"段落"边界
     run_gap = float(CONFIG.get("narration_run_gap_seconds", 1.6))   # 作者留白 > 此值 = 新段落
-    tighten = bool(CONFIG.get("narration_tighten", True))
+    tighten = bool(CONFIG.get("narration_tighten", False))  # 默认 False：短 TTS + 1.30 atempo + tighten 会让"无空间"全部跳过
     tight_pause_samples = int(max(0.0, float(CONFIG.get("narration_tight_pause_seconds", 0.35))) * sample_rate)
     # 漂移上限：收紧时一句最多比作者标注的时间提前 max_pull 秒，避免整段解说被全部压到前面、与画面脱节
     max_pull_samples = int(max(0.0, float(CONFIG.get("narration_max_pull_seconds", 2.5))) * sample_rate)
@@ -1740,6 +1740,7 @@ def _build_timed_narration(tts_segments, output_wav, video_duration, work_dir):
         write_samples = min(audio_samples, max(available, 0))
 
         if write_samples <= 0:
+            log(f"  DEBUG skip: start={seg['start']} end={seg['end']} actual_start={actual_start} end_boundary={end_boundary} tts_dur={tts_dur} audio_samples={audio_samples} available={available}")
             log(f"  跳过: {seg['start']:.1f}s-{seg['end']:.1f}s (无空间)")
             seg["actual_place_start"] = seg["start"]
             seg["actual_place_end"] = seg["start"]

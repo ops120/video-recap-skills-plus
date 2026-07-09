@@ -263,6 +263,9 @@ Like upstream, just hand the video to the agent with a bit of context. Below is 
 
 ### Install
 
-> **Plugin / marketplace names are unchanged in this fork**: you still install with the upstream's `/plugin marketplace add worldwonderer/video-recap-skills`, or after cloning: `codex plugin marketplace add ./video-recap-skills` / `openclaw plugins install ./video-recap-skills`.
->
-> To restore upstream defaults, export `SPEECH_DUCKING_VOLUME=0.2`, `ZONE_DUCKING_VOLUME=0.12`, `SUBTITLE_MASK_OPACITY=1.0`, `SUBTITLE_ORIGINAL_IN_GAPS=true`.
+Tell Claude Code:
+
+```text
+Install this plugin: https://github.com/ops120/video-recap-skills-plus
+```
+
